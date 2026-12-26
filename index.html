@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CK61GTQRTIRYAqWqSgHJFlTj1xBajZ3IhJqpR5CaCk0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7ovWK9uPFnbJkGSVEn2avf2buzDTd4kCnO46UnuNeyU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://nataliaoprado.github.io/">
 <meta name="robots" content="index, follow">
 <link rel="describedby" type="text/markdown" href="/llms.txt">
@@ -40,7 +40,7 @@ nav ul a:hover{color:var(--ink)}
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
 section{padding:110px 0;position:relative;z-index:1}
 .hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:60px 0}
-#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:difference;opacity:.85}
 .hero .w{display:grid;gap:28px}
 .hero p.l{max-width:560px;color:var(--mut);font-size:19px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
@@ -155,10 +155,10 @@ footer a{color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
+<canvas id="dots" aria-hidden="true"></canvas>
 <nav><div class="w"><a class="brand" href="#top" aria-label="NPrado, início"><b>N</b>Prado</a><ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#metodo">Como trabalho</a></li><li><a href="#palestra">Palestra</a></li><li><a href="#pausa">Pausa</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#contato">Contato</a></li></ul><a class="btn o" href="https://wa.me/5521998020883?text=Ol%C3%A1%2C%20Natalia%21%20Vi%20o%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" style="padding:10px 18px;font-size:14px">Fale comigo</a></div></nav>
 
 <header class="hero" id="top">
-<canvas id="dots" aria-hidden="true"></canvas>
 <div class="w">
 <span class="k hi" style="--d:.05s">NPrado · Gestão e marketing · RJ - Brasil</span>
 <h1><span class="ln"><span style="--d:.2s">Gestão que estrutura</span></span><span class="ln"><span style="--d:.42s">e <em>faz acontecer.</em></span></span></h1>
@@ -311,8 +311,8 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,p=el.dataset.p||'',sf=el.dataset.s||'';if(reduce)return;el.textContent=p+'0'+sf;var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var t0=null;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=p+Math.round(n*e)+sf;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)},{threshold:.6});o.observe(el)});
 var c=document.getElementById('dots'),g=c.getContext('2d'),P=[],W=0,H=0,m={x:-999,y:-999},dpr=Math.min(window.devicePixelRatio||1,2);
 function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(70,W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25})}
-c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
-c.parentElement.addEventListener('pointerleave',function(){m.x=-999;m.y=-999});
+document.addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY},{passive:true});
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget){m.x=-999;m.y=-999}});
 function draw(){g.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
 for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<14000){g.strokeStyle='rgba(255,255,255,'+(.13*(1-d/14000))+')';g.lineWidth=1;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}
 var mx=p.x-m.x,my=p.y-m.y,md=mx*mx+my*my;if(md<26000){g.strokeStyle='rgba(255,255,255,'+(.45*(1-md/26000))+')';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(m.x,m.y);g.stroke()}
